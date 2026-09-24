@@ -94,7 +94,7 @@ public class TClientParticles {
         if (cameraPos.distanceToSqr(x, y, z) > maxDistanceSqr) return true;
 
         return switch (particleStatusName(client)) {
-            case PARTICLES_DECREASED -> level.random.nextInt(3) == 0;
+            case PARTICLES_DECREASED -> level.getRandom().nextInt(3) == 0;
             case PARTICLES_MINIMAL -> true;
             default -> false;
         };

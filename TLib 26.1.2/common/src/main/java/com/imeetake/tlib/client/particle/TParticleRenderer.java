@@ -3,7 +3,7 @@ package com.imeetake.tlib.client.particle;
 import dev.architectury.event.events.client.ClientTickEvent;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.state.ParticlesRenderState;
+import net.minecraft.client.renderer.state.level.ParticlesRenderState;
 
 public class TParticleRenderer {
 

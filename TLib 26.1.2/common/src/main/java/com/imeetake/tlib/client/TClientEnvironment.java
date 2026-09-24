@@ -52,7 +52,7 @@ public class TClientEnvironment {
         ClientLevel level = getWorld();
 
         if (level != null) {
-            long timeOfDay = level.getDayTime() % 24000L;
+            long timeOfDay = level.getOverworldClockTime() % 24000L;
             return timeOfDay >= 13000L && timeOfDay <= 23000L;
         }
         return false;

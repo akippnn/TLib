@@ -2,7 +2,7 @@ package com.imeetake.tlib.client.particle;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.state.ParticleGroupRenderState;
+import net.minecraft.client.renderer.state.level.ParticleGroupRenderState;
 
 import java.util.ArrayList;
 import java.util.Iterator;

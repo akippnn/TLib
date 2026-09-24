@@ -109,7 +109,7 @@ public abstract class TOrientedParticle<T extends ParticleOptions> {
         double py = Mth.lerp(tickDelta, this.yo, this.y);
         double pz = Mth.lerp(tickDelta, this.zo, this.z);
         BlockPos blockPos = BlockPos.containing(px, py, pz);
-        return this.level.hasChunkAt(blockPos) ? LevelRenderer.getLightColor(this.level, blockPos) : 0;
+        return this.level.hasChunkAt(blockPos) ? LevelRenderer.getLightCoords(this.level, blockPos) : 0;
     }
 
     protected void move(double dx, double dy, double dz) {
