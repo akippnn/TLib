@@ -39,6 +39,7 @@ dependencies {
 
 processResources {
     inputs.property 'version', project.version
+    from("${rootProject.projectDir}/../LICENSE")
 
     filesMatching('fabric.mod.json') {
         expand version: inputs.properties.version

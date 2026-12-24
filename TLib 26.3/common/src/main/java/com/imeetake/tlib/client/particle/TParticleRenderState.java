@@ -1,8 +1,9 @@
 package com.imeetake.tlib.client.particle;
 
+import com.imeetake.tlib.mixin.RenderTypeInvoker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -17,12 +18,12 @@ public class TParticleRenderState implements ParticleGroupRenderState {
     private static final RenderType PARTICLE_RENDER_TYPE = createParticleRenderType();
 
     private static RenderType createParticleRenderType() {
-        RenderSetup setup = RenderSetup.builder(RenderPipelines.TRANSLUCENT_PARTICLE)
+        RenderSetup setup = RenderSetup.builder(SingleQuadParticle.Layer.TRANSLUCENT.pipelineProvider())
                 .withTexture("Sampler0", TextureAtlas.LOCATION_PARTICLES)
                 .useLightmap()
                 .sortOnUpload()
                 .createRenderSetup();
-        return RenderType.create("tlib_particle", setup);
+        return RenderTypeInvoker.tlib$create("tlib_particle", setup);
     }
 
     private final List<TOrientedParticle<?>> particles;
